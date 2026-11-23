@@ -10,7 +10,7 @@ return {
 			{
 				"<leader>cf",
 				function()
-					require("conform").format({ async = true, lsp_format = "fallback" })
+					require("conform").format({ async = true, lsp_fallback = true })
 				end,
 				mode = { "n", "v" },
 				desc = "Format buffer (conform)",
@@ -50,7 +50,6 @@ return {
 
 				-- Go
 				go = { "goimports", "gofumpt" },
-                gotmpl = { "djlint" }
 			},
 
 			-- ── Format on save ────────────────────────────────────────
@@ -79,8 +78,6 @@ return {
 					-- -bn   : put binary ops at start of next line
 					prepend_args = { "-i", "2", "-ci", "-bn" },
 				},
-
-                djlint = { prepend_args = { "--profile=golang"} },
 
 				prettierd = {
 					-- Respect project-local .prettierrc if present (default behaviour).

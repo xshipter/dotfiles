@@ -65,7 +65,7 @@ return {
 						"%<", -- truncate here
 						{ hl = "MiniStatuslineFilename", strings = { filename } },
 						"%=", -- right align
-						{ hl = "MiniStatuslineDevinfo", strings = { get_dev_info() } },
+						-- { hl = "MiniStatuslineDevinfo", strings = { get_dev_info() } },
 						{ hl = "MiniStatuslineFileinfo", strings = { fileinfo, lines } },
 						{ hl = mode_hl, strings = { location } },
 					})

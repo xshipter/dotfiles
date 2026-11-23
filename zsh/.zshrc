@@ -79,7 +79,7 @@ alias ll='eza -lah --group-directories-first --git --icons'
 alias la='eza -a --group-directories-first --icons=always --oneline'
 alias tree='eza --tree --level=2 --icons'
 alias cat='bat'
-alias grep='rg'
+# alias grep='rg'
 alias du='dust'
 alias top='btop'
 alias lg='lazygit'
@@ -156,6 +156,5 @@ bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
 [[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
-
 
 export PATH="$PATH:/usr/local/go/bin:$HOME/go/bin"
