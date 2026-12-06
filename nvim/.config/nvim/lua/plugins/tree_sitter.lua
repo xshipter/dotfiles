@@ -16,11 +16,13 @@ return {
 			"html",
 			"htmldjango",
 			"css",
-            "svelte",
-            "gotmpl",
+			"svelte",
+			"gotmpl",
+			"arduino",
+			"cpp",
 		})
 		vim.api.nvim_create_autocmd("FileType", {
-			pattern = { "python", "go", "gomod", "gotmpl", "bash", "zsh", "lua", "svelte"},
+			pattern = { "python", "go", "gomod", "gotmpl", "bash", "zsh", "lua", "svelte" },
 			callback = function()
 				vim.treesitter.start() -- highlighting
 				vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- folds

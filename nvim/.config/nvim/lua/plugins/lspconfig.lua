@@ -66,19 +66,19 @@ return {
 				},
 			})
 
-			vim.lsp.config("tailwindcss", { })
+			vim.lsp.config("tailwindcss", {})
 
-            vim.lsp.config('cssls', {
-                settings = {
-                    css = {
-                        validate = true,
-                        lint = {
-                            -- Tell cssls to ignore Tailwind rules like @apply, @theme, @tailwind, etc.
-                            unknownAtRules = "ignore"
-                        }
-                    }
-                }
-            })
+			vim.lsp.config("cssls", {
+				settings = {
+					css = {
+						validate = true,
+						lint = {
+							-- Tell cssls to ignore Tailwind rules like @apply, @theme, @tailwind, etc.
+							unknownAtRules = "ignore",
+						},
+					},
+				},
+			})
 			-- Emmet support for html/django
 			vim.lsp.config("emmet_language_server", {
 				filetypes = {
@@ -88,18 +88,30 @@ return {
 					"javascriptreact",
 					"typescriptreact",
 					"htmldjango",
-                    "gotmpl",
+					"gotmpl",
 				},
 
 				init_options = {
 					showExpandedAbbreviation = "always",
 					showSuggestionsAsSnippets = true,
-                    includeLanguages = {
-                        gotmpl = "html",
-                    },
+					includeLanguages = {
+						gotmpl = "html",
+					},
 				},
 			})
-
+			vim.lsp.config("arduino_language_server ", {
+				cmd = {
+					"arduino-language-server",
+					"-cli",
+					"arduino-cli",
+					"-cli-config",
+					vim.fn.expand("~/.arduino15/arduino-cli.yaml"),
+					"-clangd",
+					"clangd",
+					"-fqbn",
+					"arduino:avr:uno", -- change per board
+				},
+			})
 			-- TypeScript / JavaScript ─────────────────────────────────
 			vim.lsp.config("ts_ls", {
 				settings = {
@@ -126,15 +138,15 @@ return {
 				},
 			})
 
-            vim.lsp.config("gopls", {
-                filetypes = {"go", "gomod", "gowork", "gotmpl"},
-                settings = {
-                    gopls = {
-                        templateExtensions = { "tmpl", "gohtml"},
-                    },
-                },
-            })
-            vim.lsp.config("svelte", {})
+			vim.lsp.config("gopls", {
+				filetypes = { "go", "gomod", "gowork", "gotmpl" },
+				settings = {
+					gopls = {
+						templateExtensions = { "tmpl", "gohtml" },
+					},
+				},
+			})
+			vim.lsp.config("svelte", {})
 
 			-- Python ──────────────────────────────────────────────────
 			vim.lsp.config("pyright", {
@@ -162,7 +174,7 @@ return {
 					python = {
 						analysis = {
 							typeCheckingMode = "basic",
-                            autoImportCompletions = true,
+							autoImportCompletions = true,
 							autoSearchPaths = true,
 							useLibraryCodeForTypes = true,
 							-- Only diagnose open files (fallback default for regular files)
@@ -187,19 +199,19 @@ return {
 			-- vim.lsp.enable() looks for lsp/<name>.lua on the runtimepath.
 			-- nvim-lspconfig provides those files; hence the dependency above.
 			vim.lsp.enable({
-                "ruff",
+				"ruff",
 				"lua_ls",
 				"ts_ls",
 				"pyright",
-                "gopls",
+				"gopls",
 				"djls",
 				"jsonls",
 				"bashls",
 				"cssls",
 				"clangd",
 				"emmet_language_server",
-                "tailwindcss",
-                "svelte",
+				"tailwindcss",
+				"svelte",
 			})
 
 			-- ── 4. LspAttach — buffer-local keymaps & features ────
@@ -226,7 +238,7 @@ return {
 					map("n", "gd", vim.lsp.buf.definition, "Go to definition")
 					map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
 					map("n", "K", vim.lsp.buf.hover, "Hover documentation")
-                    map('n', "<leader>ca", vim.lsp.buf.code_action, "LSP Code Action / Auto-Import")
+					map("n", "<leader>ca", vim.lsp.buf.code_action, "LSP Code Action / Auto-Import")
 					-- ── Diagnostics ────────────────────────────────────
 					map("n", "<leader>d", vim.diagnostic.open_float, "Float diagnostics")
 
@@ -243,10 +255,10 @@ return {
 					map("n", "]e", function()
 						vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR })
 					end, "Next error")
-                    -- Restart lsp
-                    vim.keymap.set('n', '<leader>lr', '<cmd>LspRestart<CR>', { 
-                        desc = 'Manually restart all active LSPs'
-                    })
+					-- Restart lsp
+					vim.keymap.set("n", "<leader>lr", "<cmd>LspRestart<CR>", {
+						desc = "Manually restart all active LSPs",
+					})
 					-- ── Inlay hints (toggle) ────────────────────────────
 					if client:supports_method("textDocument/inlayHint") then
 						-- Enable by default on attach

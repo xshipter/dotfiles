@@ -28,9 +28,10 @@ return {
 				"bash-language-server",
 				"lua-language-server",
 				"clangd",
-                "tailwindcss-language-server",
-                "gopls",
-                "svelte-language-server",
+				"tailwindcss-language-server",
+				"gopls",
+				"svelte-language-server",
+				"arduino-language-server",
 				-- Formatters
 				"stylua",
 				"prettierd",
